@@ -17,4 +17,13 @@ HAVING COUNT(skill) > 2;
 -- Lesson 1
 SELECT category, COUNT(DISTINCT product) 
 FROM product_spend
-GROUP  by category
+GROUP by category
+
+-- Lesson 3: A short note on 'SQL ARITHMETIC'
+
+-- Lesson 1
+SELECT drug, (total_sales - cogs) AS total_profit
+FROM pharmacy_sales
+GROUP BY total_profit, drug
+ORDER BY total_profit DESC
+LIMIT 3
