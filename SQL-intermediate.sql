@@ -41,4 +41,10 @@ GROUP BY ticker
 ORDER BY count DESC
 
 -- Lesson 4: A short note on 'MATH FUNCTIONS'
+-- Exercise 1
+SELECT drug, CEIL((total_sales) / (units_sold)) AS unit_cost 
+FROM pharmacy_sales
+group by drug, total_sales, units_sold, manufacturer
+HAVING manufacturer = 'Merck'
+ORDER BY unit_cost ASC
 
