@@ -34,3 +34,8 @@ FROM monthly_cards_issued
 GROUP BY card_name
 ORDER BY difference DESC
 
+-- Lesson 3
+SELECT ticker, COUNT(CASE WHEN close > 1.1 * open OR close < 0.9 * open THEN 1 END) AS count
+FROM stock_prices
+GROUP BY ticker
+ORDER BY count DESC
