@@ -6,3 +6,9 @@ FROM stock_prices
 GROUP BY ticker
 HAVING MIN(open) > 100
 
+-- Exercise 2:
+SELECT candidate_id 
+FROM candidates
+GROUP BY candidate_id
+HAVING COUNT(skill) > 2;
+
