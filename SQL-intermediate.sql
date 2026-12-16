@@ -90,8 +90,8 @@ ORDER BY page_id ASC;
 
 -- Lesson 7: a short note on 'DATE FUNCTIONS'
 -- Exercise 1
-SELECT user_id, MAX(post_date::DATE) - MIN(post_date::DATE) AS days_between
+SELECT user_id, EXTRACT(DAY FROM (MAX(post_date) - MIN(post_date))) AS days_between
 FROM posts
-WHERE DATE_PART('year',post_date::DATE) = 2021
+WHERE post_date >= '01/01/2021' AND post_date < '01/01/2022'
 GROUP BY user_id
 HAVING COUNT(user_id) > 1;
