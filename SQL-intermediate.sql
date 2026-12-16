@@ -4,7 +4,7 @@
 SELECT ticker, MIN(open) AS min
 FROM stock_prices
 GROUP BY ticker
-HAVING MIN(open) > 100
+HAVING MIN(open) > 100;
 
 -- Exercise 2:
 SELECT candidate_id 
@@ -17,7 +17,7 @@ HAVING COUNT(skill) > 2;
 -- Exercise 1
 SELECT category, COUNT(DISTINCT product) 
 FROM product_spend
-GROUP by category
+GROUP by category;
 
 -- Lesson 3: A short note on 'SQL ARITHMETIC'
 
@@ -26,19 +26,19 @@ SELECT drug, (total_sales - cogs) AS total_profit
 FROM pharmacy_sales
 GROUP BY total_profit, drug
 ORDER BY total_profit DESC
-LIMIT 3
+LIMIT 3;
 
 -- Exercise 2
 SELECT card_name, (MAX(issued_amount) - MIN(issued_amount)) AS difference
 FROM monthly_cards_issued
 GROUP BY card_name
-ORDER BY difference DESC
+ORDER BY difference DESC;
 
 -- Exercise 3
 SELECT ticker, COUNT(CASE WHEN close > 1.1 * open OR close < 0.9 * open THEN 1 END) AS count
 FROM stock_prices
 GROUP BY ticker
-ORDER BY count DESC
+ORDER BY count DESC;
 
 -- Lesson 4: A short note on 'MATH FUNCTIONS'
 -- Exercise 1
@@ -46,7 +46,7 @@ SELECT drug, CEIL((total_sales) / (units_sold)) AS unit_cost
 FROM pharmacy_sales
 group by drug, total_sales, units_sold, manufacturer
 HAVING manufacturer = 'Merck'
-ORDER BY unit_cost ASC
+ORDER BY unit_cost ASC;
 
 -- Lesson 5: A short note on 'CASE'
 -- Exercise 1
@@ -68,7 +68,7 @@ ORDER BY avg_likes DESC;
 SELECT * 
 FROM trades
 JOIN users
-  ON trades.user_id = users.user_id
+  ON trades.user_id = users.user_id;
 
 -- Exercise 2
 SELECT city, COUNT(status) as total_orders
@@ -86,5 +86,5 @@ FROM pages
 LEFT JOIN page_likes
   ON pages.page_id = page_likes.page_id
 WHERE liked_date IS NULL
-ORDER BY page_id ASC
+ORDER BY page_id ASC;
 
