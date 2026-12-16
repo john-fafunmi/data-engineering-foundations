@@ -88,3 +88,5 @@ LEFT JOIN page_likes
 WHERE liked_date IS NULL
 ORDER BY page_id ASC;
 
+-- Lesson 7: a short note on 'DATE FUNCTIONS'
+-- Exercise 1
