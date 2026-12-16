@@ -48,3 +48,7 @@ group by drug, total_sales, units_sold, manufacturer
 HAVING manufacturer = 'Merck'
 ORDER BY unit_cost ASC
 
+-- Lesson 5: A short note on 'CASE'
+-- Exercise 1
+
+
