@@ -95,3 +95,11 @@ FROM posts
 WHERE post_date >= '01/01/2021' AND post_date < '01/01/2022'
 GROUP BY user_id
 HAVING COUNT(user_id) > 1;
+
+-- Exercise 2
+SELECT emails.user_id
+FROM emails
+JOIN texts
+  ON emails.email_id = texts.email_id
+WHERE action_date = signup_date + INTERVAL '1 day' AND texts.signup_action = 'Confirmed';
+
