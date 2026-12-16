@@ -69,7 +69,7 @@ SELECT *
 FROM trades
 JOIN users
   ON trades.user_id = users.user_id
-  
+
 -- Exercise 2
 SELECT city, COUNT(status) as total_orders
 FROM trades
@@ -79,4 +79,12 @@ WHERE status = 'Completed'
 GROUP BY city
 ORDER BY total_orders DESC
 LIMIT 3;
+
+-- Exercise 3
+SELECT pages.page_id
+FROM pages
+LEFT JOIN page_likes
+  ON pages.page_id = page_likes.page_id
+WHERE liked_date IS NULL
+ORDER BY page_id ASC
 
