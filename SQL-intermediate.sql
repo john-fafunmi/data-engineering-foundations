@@ -103,4 +103,3 @@ JOIN texts
   ON emails.email_id = texts.email_id
 WHERE action_date = signup_date + INTERVAL '1 day' AND texts.signup_action = 'Confirmed';
 
--- Exercise 3
