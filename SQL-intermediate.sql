@@ -63,4 +63,7 @@ SELECT
 FROM marvel_avengers
 ORDER BY avg_likes DESC;
 
+-- Lesson 6: A short note on 'JOINS'
+-- Exercise 1
+
 
