@@ -1,0 +1,2 @@
+-- Lesson 1: A short note on 'CTEs and Subqueries'
+-- Exercise 1
