@@ -14,6 +14,15 @@ number_of_members,
 revenue_per_band_member
 FROM cte
 WHERE row_num = 1
-ORDER BY revenue_per_band_member DESC
+ORDER BY revenue_per_band_member DESC;
 
 -- Exercise 2
+WITH cte AS (SELECT *
+FROM customer_contracts
+JOIN products
+ON customer_contracts.product_id = products.product_id)
+
+SELECT customer_id
+FROM cte
+GROUP BY customer_id
+HAVING COUNT(DISTINCT product_category) = 3;
