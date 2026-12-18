@@ -38,6 +38,7 @@ FROM cte
 ORDER BY order_id ASC
 
 -- Lesson 2: A short note on 'WINDOW FUNCTIONS'
+-- Exercise 1
 WITH cte AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY card_name ORDER BY issue_year ASC) AS row_num 
 FROM monthly_cards_issued)
 
@@ -45,3 +46,4 @@ SELECT card_name, issued_amount
 FROM cte
 WHERE row_num = 1
 ORDER BY issued_amount DESC
+
