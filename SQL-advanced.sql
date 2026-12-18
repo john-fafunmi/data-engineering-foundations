@@ -36,3 +36,5 @@ WHEN row_num % 2 = 1 THEN COALESCE(LEAD(item, 1) OVER (ORDER BY row_num ASC), it
 ELSE LAG(item, 1) OVER (ORDER BY row_num ASC) END AS swapped
 FROM cte
 ORDER BY order_id ASC
+
+-- Lesson 2: A short note on 'WINDOW FUNCTIONS'
