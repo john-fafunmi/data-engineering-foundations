@@ -28,3 +28,11 @@ GROUP BY customer_id
 HAVING COUNT(DISTINCT product_category) = 3;
 
 -- Exercise 3
+WITH cte AS (SELECT order_id, item, ROW_NUMBER() OVER (ORDER BY order_id ASC) AS row_num
+FROM orders)
+
+SELECT order_id, CASE
+WHEN row_num % 2 = 1 THEN COALESCE(LEAD(item, 1) OVER (ORDER BY row_num ASC), item)
+ELSE LAG(item, 1) OVER (ORDER BY row_num ASC) END AS swapped
+FROM cte
+ORDER BY order_id ASC
