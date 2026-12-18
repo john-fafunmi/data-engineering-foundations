@@ -15,3 +15,5 @@ revenue_per_band_member
 FROM cte
 WHERE row_num = 1
 ORDER BY revenue_per_band_member DESC
+
+-- Exercise 2
