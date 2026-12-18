@@ -26,3 +26,5 @@ SELECT customer_id
 FROM cte
 GROUP BY customer_id
 HAVING COUNT(DISTINCT product_category) = 3;
+
+-- Exercise 3
