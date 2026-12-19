@@ -47,3 +47,19 @@ FROM cte
 WHERE row_num = 1
 ORDER BY issued_amount DESC
 
+-- Lesson 3: A short note on 'SQL Ranking'
+-- Exercise 1
+WITH cte AS (SELECT artists.artist_name, DENSE_RANK() OVER (ORDER BY COUNT(artist_name) DESC) AS artist_rank
+FROM artists
+JOIN songs 
+USING (artist_id)
+JOIN global_song_rank
+USING (song_id)
+WHERE global_song_rank.rank <= 10
+GROUP BY artists.artist_name)
+
+SELECT *
+FROM cte
+WHERE artist_rank <= 5
+ 
+
