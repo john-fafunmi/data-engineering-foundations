@@ -61,5 +61,8 @@ GROUP BY artists.artist_name)
 SELECT *
 FROM cte
 WHERE artist_rank <= 5
+
+-- Exercise 2
+
  
 
