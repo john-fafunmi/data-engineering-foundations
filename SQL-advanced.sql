@@ -63,6 +63,16 @@ FROM cte
 WHERE artist_rank <= 5
 
 -- Exercise 2
+WITH cte AS (SELECT *, 
+COUNT(*) OVER (PARTITION BY user_id ORDER BY transaction_date DESC) AS purchase_count, 
+ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY transaction_date DESC) AS LOL
+
+FROM user_transactions)
+
+SELECT transaction_date, user_id, purchase_count
+FROM cte
+WHERE LOL = 1
+ORDER BY transaction_date ASC
 
  
 
