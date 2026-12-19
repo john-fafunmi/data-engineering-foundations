@@ -74,5 +74,7 @@ FROM cte
 WHERE LOL = 1
 ORDER BY transaction_date ASC
 
+-- Exercise 3
+
  
 
