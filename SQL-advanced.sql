@@ -83,5 +83,9 @@ SUM(CASE WHEN row_num % 2 = 0 THEN measurement_value END) AS even_sum
 FROM cte
 GROUP BY measurement_day
 ORDER BY measurement_day ASC
+
+-- Lesson 4
+-- Exercise 1
+
  
 
