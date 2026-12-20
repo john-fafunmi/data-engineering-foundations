@@ -84,7 +84,7 @@ FROM cte
 GROUP BY measurement_day
 ORDER BY measurement_day ASC
 
--- Lesson 4
+-- Lesson 4: A short note on 'LEAD and LAG functions
 -- Exercise 1
 
  
