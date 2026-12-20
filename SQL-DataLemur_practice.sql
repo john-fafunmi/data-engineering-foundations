@@ -14,6 +14,21 @@ WHERE timestamp >= '2022-01-01'
   AND timestamp < '2023-01-01'
 GROUP BY app_id;
 
+3. WITH cte AS (SELECT employees.employee_id, 
+COUNT(DISTINCT queries.query_id) AS distinct_queries
+FROM employees
+LEFT JOIN queries
+ON queries.employee_id = employees.employee_id
+AND query_starttime >= '07/01/2023 00:00:00'
+AND query_starttime <= '09/30/2023 23:59:59'
+GROUP BY employees.employee_id)
+
+SELECT DISTINCT distinct_queries, COUNT(employee_id) AS employee_count
+FROM cte
+GROUP BY distinct_queries
+ORDER BY distinct_queries ASC
+
+
 Medium Levels:
 1. WITH cte AS (SELECT *
 FROM customer_contracts
