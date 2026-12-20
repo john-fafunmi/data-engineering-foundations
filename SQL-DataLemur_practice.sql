@@ -26,5 +26,13 @@ FROM cte
 GROUP BY customer_id
 HAVING COUNT(DISTINCT product_category) = 3;
 
+2. WITH cte AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY CAST(measurement_time AS DATE) ORDER BY measurement_time ASC) AS row_num, CAST(measurement_time AS DATE) AS measurement_day
+FROM measurements)
+
+SELECT measurement_day, SUM(CASE WHEN row_num % 2 = 1 THEN measurement_value END) AS odd_sum, 
+SUM(CASE WHEN row_num % 2 = 0 THEN measurement_value END) AS even_sum
+FROM cte
+GROUP BY measurement_day
+ORDER BY measurement_day ASC
 
 Hard Levels:
