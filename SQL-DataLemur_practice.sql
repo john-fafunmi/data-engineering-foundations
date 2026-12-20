@@ -14,6 +14,17 @@ WHERE timestamp >= '2022-01-01'
   AND timestamp < '2023-01-01'
 GROUP BY app_id;
 
-Medium Levels: 
+Medium Levels:
+1. WITH cte AS (SELECT *
+FROM customer_contracts
+JOIN products
+ON customer_contracts.product_id = products.product_id)
+
+
+SELECT customer_id
+FROM cte
+GROUP BY customer_id
+HAVING COUNT(DISTINCT product_category) = 3;
+
 
 Hard Levels:
