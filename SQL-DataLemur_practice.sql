@@ -90,4 +90,13 @@ FROM cte
 GROUP BY measurement_day
 ORDER BY measurement_day ASC;
 
+4. WITH cte AS (SELECT DISTINCT employee_id, name, salary
+FROM employee
+ORDER BY salary DESC)
+
+SELECT salary as second_highest_salary
+FROM cte
+LIMIT 1
+OFFSET 1
+
 Hard Levels:
