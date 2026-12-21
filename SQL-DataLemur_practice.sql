@@ -1,7 +1,7 @@
 Easy Levels: 
 1. SELECT account_id, SUM(CASE WHEN transaction_type = 'Deposit' THEN amount ELSE (-amount) END)
 FROM transactions
-GROUP BY account_id
+GROUP BY account_id;
 
 2. SELECT
   app_id,
@@ -26,16 +26,16 @@ GROUP BY employees.employee_id)
 SELECT DISTINCT distinct_queries, COUNT(employee_id) AS employee_count
 FROM cte
 GROUP BY distinct_queries
-ORDER BY distinct_queries ASC
+ORDER BY distinct_queries ASC;
 
 4.SELECT ROUND((SUM(item_count * order_occurrences) / SUM(order_occurrences))::numeric, 1) AS mean
-FROM items_per_order
+FROM items_per_order;
 
 5. SELECT manufacturer, COUNT(DISTINCT product_id) AS drug_count, SUM(cogs - total_sales)
 FROM pharmacy_sales
 WHERE (cogs - total_sales ) > 0
 GROUP BY manufacturer
-ORDER BY drug_count DESC
+ORDER BY drug_count DESC;
 
 6. WITH manufacturer_sales AS (
   SELECT
@@ -72,6 +72,6 @@ SELECT measurement_day, SUM(CASE WHEN row_num % 2 = 1 THEN measurement_value END
 SUM(CASE WHEN row_num % 2 = 0 THEN measurement_value END) AS even_sum
 FROM cte
 GROUP BY measurement_day
-ORDER BY measurement_day ASC
+ORDER BY measurement_day ASC;
 
 Hard Levels:
