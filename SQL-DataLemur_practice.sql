@@ -37,6 +37,19 @@ WHERE (cogs - total_sales ) > 0
 GROUP BY manufacturer
 ORDER BY drug_count DESC
 
+6. WITH manufacturer_sales AS (
+  SELECT
+    manufacturer,
+    TRUNC(ROUND(SUM(total_sales::numeric), -6) / 1000000) AS sales_millions
+  FROM pharmacy_sales
+  GROUP BY manufacturer
+)
+SELECT
+  manufacturer,
+  CONCAT('$', sales_millions, ' million') AS sales_mil
+FROM manufacturer_sales
+ORDER BY sales_millions DESC, manufacturer DESC;
+
 
 
 
