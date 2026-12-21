@@ -81,7 +81,7 @@ FROM cte
 GROUP BY customer_id
 HAVING COUNT(DISTINCT product_category) = 3;
 
-2. WITH cte AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY CAST(measurement_time AS DATE) ORDER BY measurement_time ASC) AS row_num, CAST(measurement_time AS DATE) AS measurement_day
+3. WITH cte AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY CAST(measurement_time AS DATE) ORDER BY measurement_time ASC) AS row_num, CAST(measurement_time AS DATE) AS measurement_day
 FROM measurements)
 
 SELECT measurement_day, SUM(CASE WHEN row_num % 2 = 1 THEN measurement_value END) AS odd_sum, 
