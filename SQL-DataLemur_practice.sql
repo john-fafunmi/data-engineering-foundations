@@ -50,6 +50,14 @@ SELECT
 FROM manufacturer_sales
 ORDER BY sales_millions DESC, manufacturer DESC;
 
+7. WITH cte AS (SELECT DISTINCT policy_holder_id, COUNT(policy_holder_id) OVER (PARTITION BY policy_holder_id ORDER BY policy_holder_id ASC) as policy_count
+FROM callers
+ORDER BY policy_holder_id ASC)
+
+SELECT SUM(CASE WHEN policy_count >= 3 THEN 1 ELSE 0 END)
+FROM cte;
+
+
 
 
 
