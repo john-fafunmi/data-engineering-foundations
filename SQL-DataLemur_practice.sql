@@ -99,4 +99,18 @@ FROM cte
 LIMIT 1
 OFFSET 1
 
+5. WITH cte AS (SELECT age_bucket, SUM(time_spent) FILTER (WHERE activity_type IN ('open', 'send')) AS denom,
+SUM(time_spent) FILTER (WHERE activity_type = 'open') AS time_spent_opening,
+SUM(time_spent) FILTER (WHERE activity_type = 'send') AS time_spent_sending
+FROM activities
+LEFT JOIN age_breakdown
+USING (user_id)
+GROUP BY age_bucket)
+
+SELECT age_bucket, 
+ROUND((time_spent_sending / denom) * 100.0, 2) AS send_perc, 
+ROUND((time_spent_opening / denom) * 100.0, 2) AS open_perc
+FROM cte
+
+
 Hard Levels:
