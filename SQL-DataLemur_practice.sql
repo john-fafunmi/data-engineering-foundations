@@ -31,6 +31,13 @@ ORDER BY distinct_queries ASC
 4.SELECT ROUND((SUM(item_count * order_occurrences) / SUM(order_occurrences))::numeric, 1) AS mean
 FROM items_per_order
 
+5. SELECT manufacturer, COUNT(DISTINCT product_id) AS drug_count, SUM(cogs - total_sales)
+FROM pharmacy_sales
+WHERE (cogs - total_sales ) > 0
+GROUP BY manufacturer
+ORDER BY drug_count DESC
+
+
 
 
 Medium Levels:
