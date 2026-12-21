@@ -67,6 +67,14 @@ FROM customer_contracts
 JOIN products
 ON customer_contracts.product_id = products.product_id)
 
+2. WITH cte AS (SELECT *, 
+ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY transaction_date ASC)
+FROM transactions)
+
+SELECT user_id, spend, transaction_date
+FROM cte
+WHERE row_number = 3;
+
 
 SELECT customer_id
 FROM cte
