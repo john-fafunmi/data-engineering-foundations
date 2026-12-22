@@ -122,4 +122,18 @@ FROM tweets)
 SELECT user_id, tweet_date, ROUND(average, 2) AS rolling_avg_3d
 FROM cte
 
+7. WITH cte AS (SELECT category,
+product,
+SUM(spend) AS total_sum,
+ROW_NUMBER() OVER (PARTITION BY category ORDER BY SUM(spend) DESC) AS rn
+FROM product_spend
+WHERE EXTRACT(YEAR FROM transaction_date) = 2022
+GROUP BY category, product
+ORDER BY category ASC, total_sum DESC)
+
+SELECT category, product, total_sum
+FROM cte
+WHERE rn <= 2
+
+
 Hard Levels:
