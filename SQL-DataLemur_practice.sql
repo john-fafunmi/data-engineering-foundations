@@ -112,5 +112,14 @@ ROUND((time_spent_sending / denom) * 100.0, 2) AS send_perc,
 ROUND((time_spent_opening / denom) * 100.0, 2) AS open_perc
 FROM cte
 
+6. WITH cte AS (SELECT *, 
+AVG(tweet_count) OVER (PARTITION BY user_id
+    ORDER BY tweet_date ASC
+    RANGE BETWEEN INTERVAL '2 day' PRECEDING AND CURRENT ROW) AS average
+
+FROM tweets)
+
+SELECT user_id, tweet_date, ROUND(average, 2) AS rolling_avg_3d
+FROM cte
 
 Hard Levels:
