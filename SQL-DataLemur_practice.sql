@@ -146,4 +146,13 @@ FROM cte
 WHERE rank_num <= 3
 ORDER BY department_name ASC, salary DESC, name ASC
 
+9. WITH cte AS (SELECT COUNT(DISTINCT user_id) AS total_count,
+SUM(CASE WHEN signup_action = 'Confirmed' THEN 1 ELSE 0 END) AS total_confirmed
+FROM emails
+LEFT JOIN texts
+ON emails.email_id = texts.email_id)
+
+SELECT ROUND((total_confirmed * 1.0 / total_count), 2) AS confirm_rate
+FROM cte
+
 Hard Levels:
