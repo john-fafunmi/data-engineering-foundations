@@ -135,5 +135,15 @@ SELECT category, product, total_sum
 FROM cte
 WHERE rn <= 2
 
+8. WITH cte AS (SELECT *, 
+DENSE_RANK() OVER (PARTITION BY department_name ORDER BY salary DESC) as rank_num
+FROM employee 
+JOIN department
+USING (department_id))
+
+SELECT department_name, name, salary
+FROM cte
+WHERE rank_num <= 3
+ORDER BY department_name ASC, salary DESC, name ASC
 
 Hard Levels:
