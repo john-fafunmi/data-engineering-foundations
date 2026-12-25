@@ -97,7 +97,7 @@ ORDER BY salary DESC)
 SELECT salary as second_highest_salary
 FROM cte
 LIMIT 1
-OFFSET 1
+OFFSET 1;
 
 5. WITH cte AS (SELECT age_bucket, SUM(time_spent) FILTER (WHERE activity_type IN ('open', 'send')) AS denom,
 SUM(time_spent) FILTER (WHERE activity_type = 'open') AS time_spent_opening,
@@ -110,7 +110,7 @@ GROUP BY age_bucket)
 SELECT age_bucket, 
 ROUND((time_spent_sending / denom) * 100.0, 2) AS send_perc, 
 ROUND((time_spent_opening / denom) * 100.0, 2) AS open_perc
-FROM cte
+FROM cte;
 
 6. WITH cte AS (SELECT *, 
 AVG(tweet_count) OVER (PARTITION BY user_id
@@ -120,7 +120,7 @@ AVG(tweet_count) OVER (PARTITION BY user_id
 FROM tweets)
 
 SELECT user_id, tweet_date, ROUND(average, 2) AS rolling_avg_3d
-FROM cte
+FROM cte;
 
 7. WITH cte AS (SELECT category,
 product,
@@ -133,7 +133,7 @@ ORDER BY category ASC, total_sum DESC)
 
 SELECT category, product, total_sum
 FROM cte
-WHERE rn <= 2
+WHERE rn <= 2;
 
 8. WITH cte AS (SELECT *, 
 DENSE_RANK() OVER (PARTITION BY department_name ORDER BY salary DESC) as rank_num
@@ -144,7 +144,7 @@ USING (department_id))
 SELECT department_name, name, salary
 FROM cte
 WHERE rank_num <= 3
-ORDER BY department_name ASC, salary DESC, name ASC
+ORDER BY department_name ASC, salary DESC, name ASC;
 
 9. WITH cte AS (SELECT COUNT(DISTINCT user_id) AS total_count,
 SUM(CASE WHEN signup_action = 'Confirmed' THEN 1 ELSE 0 END) AS total_confirmed
@@ -153,7 +153,7 @@ LEFT JOIN texts
 ON emails.email_id = texts.email_id)
 
 SELECT ROUND((total_confirmed * 1.0 / total_count), 2) AS confirm_rate
-FROM cte
+FROM cte;
 
 10. WITH first_cte AS (SELECT *,
 RANK() OVER (PARTITION BY ticker ORDER BY open DESC) AS rank
@@ -172,7 +172,7 @@ FROM first_cte
 JOIN second_cte
 USING (ticker)
 WHERE rank = 1 AND low_rank = 1
-ORDER BY ticker ASC
+ORDER BY ticker ASC;
 
 11. WITH cte AS (SELECT user_id, song_id, song_plays
 FROM songs_history
