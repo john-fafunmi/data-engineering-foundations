@@ -174,4 +174,19 @@ USING (ticker)
 WHERE rank = 1 AND low_rank = 1
 ORDER BY ticker ASC
 
+11. WITH cte AS (SELECT user_id, song_id, song_plays
+FROM songs_history
+
+UNION ALL
+
+SELECT user_id, song_id, COUNT(song_id) AS song_plays
+FROM songs_weekly
+WHERE DATE(listen_time) <= '2022-08-04'
+GROUP BY user_id, song_id)
+
+SELECT user_id, song_id, SUM(song_plays)
+FROM cte
+GROUP BY user_id, song_id
+ORDER BY sum DESC;
+
 Hard Levels:
