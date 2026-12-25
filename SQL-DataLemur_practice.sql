@@ -155,4 +155,23 @@ ON emails.email_id = texts.email_id)
 SELECT ROUND((total_confirmed * 1.0 / total_count), 2) AS confirm_rate
 FROM cte
 
+10. WITH first_cte AS (SELECT *,
+RANK() OVER (PARTITION BY ticker ORDER BY open DESC) AS rank
+FROM stock_prices),
+
+second_cte AS (SELECT *,
+RANK() OVER (PARTITION BY ticker ORDER BY open ASC) AS low_rank
+FROM stock_prices)
+
+SELECT first_cte.ticker, 
+TO_CHAR(first_cte.date, 'Mon-YYYY') AS highest_mth,
+first_cte.open AS highest_open, 
+TO_CHAR(second_cte.date, 'Mon-YYYY') AS lowest_mth,
+second_cte.open AS lowest_open
+FROM first_cte
+JOIN second_cte
+USING (ticker)
+WHERE rank = 1 AND low_rank = 1
+ORDER BY ticker ASC
+
 Hard Levels:
