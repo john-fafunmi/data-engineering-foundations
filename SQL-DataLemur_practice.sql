@@ -189,4 +189,15 @@ FROM cte
 GROUP BY user_id, song_id
 ORDER BY sum DESC;
 
+12. WITH cte AS (SELECT *, 
+DENSE_RANK () OVER (PARTITION BY category_name ORDER BY sales_quantity DESC, rating DESC)
+FROM products
+JOIN product_sales
+ON products.product_id = product_sales.product_id
+)
+
+SELECT category_name, product_name
+FROM cte
+WHERE dense_rank = 1
+
 Hard Levels:
