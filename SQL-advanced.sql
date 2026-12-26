@@ -87,5 +87,17 @@ ORDER BY measurement_day ASC
 -- Lesson 4: A short note on 'LEAD and LAG functions
 -- Exercise 1
 
+-- Lesson 5: A short note on 'Self Joins'
+-- Exercise 1 
+SELECT
+  b1.genre,
+  b1.book_title AS current_book,
+  b2.book_title AS suggested_book
+FROM goodreads AS b1
+INNER JOIN goodreads AS b2
+  ON b1.genre = b2.genre
+WHERE b1.book_id != b2.book_id
+ORDER BY b1.book_title;
+
  
 
