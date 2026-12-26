@@ -99,5 +99,21 @@ INNER JOIN goodreads AS b2
 WHERE b1.book_id != b2.book_id
 ORDER BY b1.book_title;
 
+-- Lesson 6: A short note on 'UNION'
+-- Exercise 1
+WITH cte AS (SELECT item_type, 
+SUM(square_footage) AS batch, 
+COUNT(item_type) AS items_per_batch
+FROM inventory
+GROUP BY item_type),
+second_cte AS (SELECT *, 
+CASE WHEN item_type = 'prime_eligible' THEN (FLOOR(500000 / batch)) ELSE FLOOR((500000 - (900 * 555.20)) / 128.50) END AS batches
+FROM cte
+)
+
+SELECT item_type, items_per_batch * batches
+FROM second_cte
+
+
  
 
