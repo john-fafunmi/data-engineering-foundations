@@ -200,4 +200,13 @@ SELECT category_name, product_name
 FROM cte
 WHERE dense_rank = 1
 
+13. WITH cte AS (SELECT *, 
+LEAD(transaction_date, 2) OVER (PARTITION BY user_id ORDER BY transaction_date ASC) AS next_two_days
+FROM transactions
+)
+
+SELECT user_id
+FROM cte
+WHERE transaction_date + INTERVAL '2 days' = next_two_days
+
 Hard Levels:
