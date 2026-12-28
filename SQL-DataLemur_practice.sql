@@ -232,6 +232,6 @@ SUM(CASE WHEN call_category = 'n/a' OR call_category IS NULL THEN 1 ELSE 0 END) 
 FROM callers)
 
 SELECT ROUND((uncategorized * 1.0 / total_ids) * 100,1)
-FROM cte
+FROM cte;
 
 Hard Levels:
