@@ -198,7 +198,7 @@ ON products.product_id = product_sales.product_id
 
 SELECT category_name, product_name
 FROM cte
-WHERE dense_rank = 1
+WHERE dense_rank = 1;
 
 13. WITH daily_txns AS (
   SELECT
@@ -225,6 +225,6 @@ FROM items_per_order)
 SELECT item_count
 FROM cte
 WHERE dr = 1
-ORDER BY item_count ASC
+ORDER BY item_count ASC;
 
 Hard Levels:
