@@ -234,4 +234,15 @@ FROM callers)
 SELECT ROUND((uncategorized * 1.0 / total_ids) * 100,1)
 FROM cte;
 
+16. WITH cte AS (SELECT COUNT(phone_info.caller_id) as total_id, 
+SUM(CASE WHEN phone_info.country_id != receiver_info.country_id THEN 1 ELSE 0 END) as intern_call
+FROM phone_calls
+LEFT JOIN phone_info
+ON phone_calls.caller_id = phone_info.caller_id
+LEFT JOIN phone_info as receiver_info
+ON phone_calls.receiver_id = receiver_info.caller_id)
+
+SELECT ROUND((intern_call *1.0 / total_id) * 100, 1)
+FROM cte
+
 Hard Levels:
