@@ -86,14 +86,25 @@ ORDER BY measurement_day ASC
 
 -- Lesson 4: A short note on 'LEAD and LAG functions
 -- Exercise 1
-WITH cte AS (SELECT *, 
-LEAD(transaction_date, 2) OVER (PARTITION BY user_id ORDER BY transaction_date ASC) AS next_two_days
-FROM transactions
+WITH daily_txns AS (
+  SELECT
+    user_id,
+    transaction_date::date AS txn_date
+  FROM transactions
+  GROUP BY user_id, transaction_date::date
+),
+spree_check AS (
+  SELECT
+    user_id,
+    txn_date,
+    LEAD(txn_date, 2) OVER (PARTITION BY user_id ORDER BY txn_date) AS next_two_days
+  FROM daily_txns
 )
+SELECT DISTINCT user_id
+FROM spree_check
+WHERE next_two_days - txn_date = 2
+ORDER BY user_id ASC;
 
-SELECT user_id
-FROM cte
-WHERE transaction_date + INTERVAL '2 days' = next_two_days
 
 -- Lesson 5: A short note on 'Self Joins'
 -- Exercise 1 
