@@ -227,4 +227,11 @@ FROM cte
 WHERE dr = 1
 ORDER BY item_count ASC;
 
+15. WITH cte AS (SELECT COUNT(DISTINCT case_id) AS total_ids,
+SUM(CASE WHEN call_category = 'n/a' OR call_category IS NULL THEN 1 ELSE 0 END) AS uncategorized
+FROM callers)
+
+SELECT ROUND((uncategorized * 1.0 / total_ids) * 100,1)
+FROM cte
+
 Hard Levels:
