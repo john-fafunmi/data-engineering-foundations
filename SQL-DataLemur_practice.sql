@@ -243,6 +243,6 @@ LEFT JOIN phone_info as receiver_info
 ON phone_calls.receiver_id = receiver_info.caller_id)
 
 SELECT ROUND((intern_call *1.0 / total_id) * 100, 1)
-FROM cte
+FROM cte;
 
 Hard Levels:
