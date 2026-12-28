@@ -86,6 +86,14 @@ ORDER BY measurement_day ASC
 
 -- Lesson 4: A short note on 'LEAD and LAG functions
 -- Exercise 1
+WITH cte AS (SELECT *, 
+LEAD(transaction_date, 2) OVER (PARTITION BY user_id ORDER BY transaction_date ASC) AS next_two_days
+FROM transactions
+)
+
+SELECT user_id
+FROM cte
+WHERE transaction_date + INTERVAL '2 days' = next_two_days
 
 -- Lesson 5: A short note on 'Self Joins'
 -- Exercise 1 
