@@ -219,5 +219,12 @@ FROM spree_check
 WHERE next_two_days - txn_date = 2
 ORDER BY user_id ASC;
 
+14. WITH cte AS (SELECT *, DENSE_RANK() OVER (ORDER BY order_occurrences DESC) as dr
+FROM items_per_order)
+
+SELECT item_count
+FROM cte
+WHERE dr = 1
+ORDER BY item_count ASC
 
 Hard Levels:
