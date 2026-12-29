@@ -133,6 +133,12 @@ FROM cte
 SELECT item_type, items_per_batch * batches
 FROM second_cte
 
+-- Lesson 7: A short note on 'String Functions
+-- Exercise 1
+SELECT * 
+FROM customers
+WHERE LOWER(customer_name) LIKE '%son' AND age = 20 AND gender = 'Male'
+
 
  
 
