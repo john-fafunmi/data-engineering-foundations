@@ -61,6 +61,9 @@ FROM cte;
 FROM customers
 WHERE LOWER(customer_name) LIKE '%son' AND age = 20 AND gender = 'Male'
 
+9. SELECT * 
+FROM ic_products
+
 
 
 
