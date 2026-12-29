@@ -57,6 +57,10 @@ ORDER BY policy_holder_id ASC)
 SELECT SUM(CASE WHEN policy_count >= 3 THEN 1 ELSE 0 END)
 FROM cte;
 
+8. SELECT * 
+FROM customers
+WHERE LOWER(customer_name) LIKE '%son' AND age = 20 AND gender = 'Male'
+
 
 
 
